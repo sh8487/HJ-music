@@ -3,24 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HJ Music - Discover & Share Music</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Music Search</title>
 </head>
 <body>
-    <div class="music-container">
-        <h1 class="header">🎵 HJ Music - Discover & Share</h1>
-        
-        <div id="playlist" class="playlist">
-            <!-- Tracks will be loaded here -->
-        </div>
-        
-        <div id="audio-player" style="display:none; margin-top: 20px; width: 100%; max-width: 500px;">
-            <audio id="player" controls style="width: 100%;">
-                Your browser does not support the audio element.
-            </audio>
-        </div>
-    </div>
+    <h1>Music Search</h1>
+    <input type="text" id="searchInput" placeholder="Search for music by title or artist">
+    <button id="searchButton">Search</button>
+    <ul id="musicList">
+        <!-- Music results will be appended here -->
+    </ul>
 
-    <script src="script.js"></script>
+    <script>
+        const musicData = [
+            // Populate with your music data
+            { title: 'Song 1', artist: 'Artist A' },
+            { title: 'Song 2', artist: 'Artist B' },
+            // Add more music objects as needed
+        ];
+
+        document.getElementById('searchButton').onclick = function() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const results = musicData.filter(music => 
+                music.title.toLowerCase().includes(searchTerm) || 
+                music.artist.toLowerCase().includes(searchTerm)
+            );
+            displayResults(results);
+        };
+
+        function displayResults(results) {
+            const musicList = document.getElementById('musicList');
+            musicList.innerHTML = '';
+            results.forEach(music => {
+                const listItem = document.createElement('li');
+                listItem.textContent = `${music.title} by ${music.artist}`;
+                musicList.appendChild(listItem);
+            });
+        }
+    </script>
 </body>
 </html>
