@@ -1,3 +1,65 @@
-const musicData = [
-    { title: 'Bring Me To Life', artist: 'Evanescence' }
-];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HJ Music</title>
+    <style>
+        body {
+            background-color: green;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .search-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 300px;
+        }
+        .song-list {
+            margin: 20px;
+        }
+        li {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>HJ Music</h1>
+    <div class="search-container">
+        <input type="text" id="searchBar" placeholder="Search for songs..." onkeyup="filterSongs()">
+    </div>
+    <div class="song-list">
+        <ul id="musicData">
+            <li>Bring Me To Life by Evanescence</li>
+            <li>Only Time by Enya</li>
+        </ul>
+    </div>
+    <script>
+        function filterSongs() {
+            var input = document.getElementById('searchBar');
+            var filter = input.value.toLowerCase();
+            var ul = document.getElementById("musicData");
+            var li = ul.getElementsByTagName('li');
+            for (var i = 0; i < li.length; i++) {
+                var song = li[i].textContent || li[i].innerText;
+                if (song.toLowerCase().indexOf(filter) > -1) {
+                    li[i].style.display = "";
+                } else {
+                    li[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
