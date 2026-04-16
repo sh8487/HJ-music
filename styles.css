@@ -1,17 +1,63 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
 .music-container {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    background-color: #f7f7f7;
+    background-color: green;
     font-family: 'Arial', sans-serif;
     padding: 20px;
+    min-height: 100vh;
 }
 
 .header {
-    font-size: 2em;
-    color: #333;
-    margin-bottom: 20px;
+    font-size: 2.5em;
+    color: white;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 12px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+.search-bar button {
+    background-color: #27ae60;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.search-bar button:hover {
+    background-color: #229954;
+}
+
+#musicList {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    max-width: 600px;
 }
 
 .track {
