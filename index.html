@@ -3,15 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Search</title>
+    <title>HJ Music</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Music Search</h1>
-    <input type="text" id="searchInput" placeholder="Search for music by title or artist">
-    <button id="searchButton">Search</button>
-    <ul id="musicList">
-        <!-- Music results will be appended here -->
-    </ul>
+    <div class="music-container">
+        <h1 class="header">HJ Music</h1>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for music by title or artist">
+            <button id="searchButton">Search</button>
+        </div>
+        <ul id="musicList">
+            <!-- Music results will be appended here -->
+        </ul>
+    </div>
 
     <script>
         const musicData = [
